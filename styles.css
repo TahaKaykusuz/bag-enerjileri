@@ -273,3 +273,13 @@ footer {
 [data-theme="dark"] .switch { background: #000; border-color: #8a968f; }
 [data-theme="dark"] .switch .moon { display: block; fill: #fff; stroke: #fff; }
 [data-theme="dark"] .switch .knob { border-color: #fff; }
+
+/* Tema anahtarı animasyonu: açıkta yuvarlak sağda, koyuda solda */
+.switch { transition: background-color .35s, border-color .35s; }
+.switch .knob { transition: transform .35s ease, background-color .35s, border-color .35s; }
+.switch svg { transition: transform .35s ease, opacity .35s; }
+.switch .sun, .switch .moon { display: block; }
+.switch .moon { opacity: 0; }
+[data-theme="dark"] .switch .knob { transform: translateX(-30px); }
+[data-theme="dark"] .switch .sun { opacity: 0; transform: translateX(28px); }
+[data-theme="dark"] .switch .moon { opacity: 1; transform: translateX(28px); }
