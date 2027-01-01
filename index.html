@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bağ Enerjileri · 11. Sınıf Kimya</title>
+  <meta name="description" content="11. sınıf kimya: bağ enerjisi, ΔH hesabı, ortalama bağ enerjisi tablosu ve çözümlü örnekler.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">H—Cl</span>
+      <div>
+        <p class="eyebrow">11. sınıf kimya</p>
+        <h1>Bağ enerjileri</h1>
+      </div>
+    </div>
+    <nav>
+      <a href="#anlatim">Anlatım</a>
+      <a href="#tablo">Tablo</a>
+      <a href="#hesap">Hesap</a>
+      <a href="#ornekler">Örnekler</a>
+      <a href="#test">Test</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="kicker">Tepkimelerde enerji</p>
+        <h2>Bağ kırılırken enerji alınır, bağ kurulurken enerji verilir.</h2>
+        <p class="lead">
+          Bir tepkimenin ısı alışverişini, girenlerde kırılan bağlar ile ürünlerde oluşan bağların
+          enerjilerini karşılaştırarak bulursun. Sonuç negatifse tepkime ısı verir, pozitifse ısı alır.
+        </p>
+        <div class="formula" role="img" aria-label="Delta H eşittir kırılan bağ enerjileri toplamı eksi oluşan bağ enerjileri toplamı">
+          <span>ΔH = Σ BE<sub>kırılan</sub> − Σ BE<sub>oluşan</sub></span>
+        </div>
+      </div>
+      <aside class="card note">
+        <h3>Sınavda kullanacağın işaret</h3>
+        <ul>
+          <li><strong>ΔH &lt; 0</strong> ekzotermik: ürünler daha kararlı, ısı açığa çıkar.</li>
+          <li><strong>ΔH &gt; 0</strong> endotermik: bağ kırmak daha pahalı, ısı alınır.</li>
+          <li>Birim çoğunlukla <strong>kJ</strong> veya <strong>kJ/mol</strong>.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="anlatim">
+      <h2>Bağ enerjisi nedir?</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>Tanım</h3>
+          <p>
+            Gaz hâlindeki bir mol molekülde, belirli bir bağın koparılması için gereken enerjiye
+            <strong>bağ enerjisi</strong> denir. Değerler ortalama alınır; aynı bağ farklı moleküllerde
+            biraz farklı olabilir. Bu yüzden hesap, deneysel ΔH’ye yakınsar ama her zaman birebir eşit olmaz.
+          </p>
+          <p>
+            Hesap gaz hâlindeki türler içindir. Sıvı suyun oluşumu gibi hâller soruda ayrıca verilmediyse
+            tablodaki gaz değerlerini kullan.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Dört adım</h3>
+          <ol class="steps">
+            <li>Tepkimeyi denkleştir. Katsayılar bağ sayısını değiştirir.</li>
+            <li>Girenlerde kırılan her bağı say: tekli, ikili, üçlü ayrı bağdır.</li>
+            <li>Ürünlerde oluşan bağları aynı şekilde say.</li>
+            <li>ΔH = kırılanların toplamı − oluşanların toplamı.</li>
+          </ol>
+        </article>
+      </div>
+      <div class="grid three">
+        <article class="card slim">
+          <p class="tag">Kırılan</p>
+          <h3>Enerji alınır</h3>
+          <p>Toplama yazılır. H–H için 436 kJ/mol, tepkimede 2 mol H₂ varsa 2 × 436.</p>
+        </article>
+        <article class="card slim">
+          <p class="tag">Oluşan</p>
+          <h3>Enerji verilir</h3>
+          <p>Çıkarma yazılır. 2 mol HCl oluşuyorsa 2 tane H–Cl bağı kurulmuştur: 2 × 431.</p>
+        </article>
+        <article class="card slim">
+          <p class="tag">CO₂</p>
+          <h3>İki tane C=O</h3>
+          <p>Bir CO₂ molekülünde 2 tane C=O vardır. 1 mol CO₂ için oluşan bağ: 2 × 799 kJ.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="tablo">
+      <div class="section-head">
+        <h2>Ortalama bağ enerjileri</h2>
+        <label class="search">
+          <span>Ara</span>
+          <input id="bond-search" type="search" placeholder="H–Cl, C=O, azot…" autocomplete="off">
+        </label>
+      </div>
+      <p class="muted">Değerler 25 °C’de gaz hâli için derslerde kullanılan ortalama bağ enerjileridir (kJ/mol).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bağ</th>
+              <th>Enerji (kJ/mol)</th>
+              <th>Nerede karşısına çıkar</th>
+            </tr>
+          </thead>
+          <tbody id="bond-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="hesap">
+      <div class="section-head">
+        <h2>Hesap makinesi</h2>
+        <div class="presets" id="presets"></div>
+      </div>
+      <p class="muted" id="preset-caption">Bağ ekle veya hazır bir tepkime yükle. Katsayıyı bağ sayısına sen yaz.</p>
+      <div class="grid two calc">
+        <div class="card">
+          <div class="col-head">
+            <h3>Kırılan bağlar</h3>
+            <button type="button" class="text-btn" data-add="broken">Bağ ekle</button>
+          </div>
+          <div id="broken-rows" class="rows"></div>
+          <p class="sum">Σ kırılan = <strong id="sum-broken">0</strong> kJ</p>
+        </div>
+        <div class="card">
+          <div class="col-head">
+            <h3>Oluşan bağlar</h3>
+            <button type="button" class="text-btn" data-add="formed">Bağ ekle</button>
+          </div>
+          <div id="formed-rows" class="rows"></div>
+          <p class="sum">Σ oluşan = <strong id="sum-formed">0</strong> kJ</p>
+        </div>
+      </div>
+      <div class="result" id="result" aria-live="polite"></div>
+    </section>
+
+    <section id="ornekler">
+      <h2>Çözümlü örnekler</h2>
+      <div class="examples" id="examples"></div>
+    </section>
+
+    <section id="test">
+      <div class="section-head">
+        <h2>Kısa test</h2>
+        <button type="button" class="text-btn" id="reset-quiz">Testi sıfırla</button>
+      </div>
+      <form id="quiz"></form>
+      <p class="score" id="score" hidden></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Okul çalışması için hazırlandı. Tablo değerleri ortalama olduğu için deneysel oluşum entalpilerinden birkaç kJ sapma normaldir.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
