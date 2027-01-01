@@ -881,13 +881,26 @@ document.getElementById("undo").addEventListener("click", undo);
 document.getElementById("clear").addEventListener("click", clearCalc);
 document.getElementById("copy").addEventListener("click", copyResult);
 initTheme();
-document.getElementById("graph-examples").innerHTML = [
-  ["CH₄ + 2O₂ → CO₂ + 2H₂O", -802],
-  ["2H₂O → 2H₂ + O₂", 482]
-].map(([name, delta]) => `<div class="card"><h3>${name}</h3>${energyChart(delta)}</div>`).join("");
 
 renderTable();
 renderExamples();
 renderOpen();
 renderQuiz();
 loadPreset("hcl");
+
+// Yüksek kontrast modu (seçim tarayıcıda hatırlanır)
+(function () {
+  const button = document.getElementById("contrast-toggle");
+  const apply = (on) => {
+    document.documentElement.dataset.contrast = on ? "high" : "";
+    button.setAttribute("aria-pressed", String(on));
+  };
+  let on = false;
+  try { on = localStorage.getItem("contrast") === "high"; } catch {}
+  apply(on);
+  button.addEventListener("click", () => {
+    on = !on;
+    apply(on);
+    try { localStorage.setItem("contrast", on ? "high" : ""); } catch {}
+  });
+})();

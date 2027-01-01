@@ -1,5 +1,6 @@
 // İngilizce çeviri: Türkçe metni anahtar olarak kullanır.
 const EN = {
+ "Yüksek kontrast": "High contrast",
  "Bağ Enerjileri · Kimya Başvuru Sayfası": "Bond Energies · Chemistry Reference",
  "Bağ enerjileri": "Bond energies",
  "Özet": "Summary",
