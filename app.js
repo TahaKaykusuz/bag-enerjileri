@@ -534,7 +534,7 @@ function normalize(text) {
 function renderTable(query = "") {
   const q = normalize(query.trim());
   const rows = BONDS.filter((b) => {
-    const blob = normalize(`${b.label} ${b.id} ${b.note} ${b.energy}`);
+    const blob = normalize(`${b.label} ${b.id} ${b.note} ${window.tr ? window.tr(b.note) : ""} ${b.energy}`);
     return blob.includes(q);
   });
   document.getElementById("bond-table").innerHTML = rows.map((b) => `
@@ -621,7 +621,30 @@ function paintPresets() {
     : "Bağ ekle veya hazır bir tepkime yükle. Katsayıyı bağ sayısına sen yaz.";
 }
 
+// Şematik enerji grafiği: girenler → geçiş → ürünler
+function energyChart(delta) {
+  const start = delta < 0 ? 85 : 165;
+  const end = delta < 0 ? 165 : delta > 0 ? 85 : start;
+  const kind = delta < 0 ? "Ekzotermik" : delta > 0 ? "Endotermik" : "Isı alışverişi yok";
+  const value = `${delta > 0 ? "+" : ""}${delta} kJ`;
+  return `
+    <svg class="chart" viewBox="0 0 360 230" role="img" aria-label="${kind}, ΔH = ${value}">
+      <path class="axis" d="M30 15V200H350"/>
+      <path class="curve" d="M45 ${start}H105C145 ${start} 150 35 180 35S215 ${end} 255 ${end}H335"/>
+      <path class="guide" d="M105 ${start}H335"/>
+      <path class="arrow" d="M305 ${start}V${end}"/>
+      <text x="45" y="${start - 8}">Girenler</text>
+      <text x="255" y="${end + (delta < 0 ? 20 : -8)}">Ürünler</text>
+      <text x="300" y="${(start + end) / 2 + 4}" text-anchor="end">ΔH = ${value}</text>
+      <text x="36" y="20">Enerji</text>
+      <text x="350" y="218" text-anchor="end">Tepkime ilerleyişi</text>
+      <text class="title" x="180" y="20" text-anchor="middle">${kind}</text>
+    </svg>`;
+}
+
 function paint() {
+  document.getElementById("chart").innerHTML = state.broken.length && state.formed.length
+    ? `<div class="card">${energyChart(sum("broken") - sum("formed"))}</div>` : "";
   paintRows("broken");
   paintRows("formed");
   paintPresets();
@@ -669,7 +692,7 @@ function resultText() {
 
 async function copyResult() {
   const button = document.getElementById("copy");
-  const text = resultText();
+  const text = window.tr ? window.tr(resultText()) : resultText();
   let ok = true;
   try {
     await navigator.clipboard.writeText(text);
@@ -687,7 +710,7 @@ async function copyResult() {
 
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
-  document.getElementById("theme-toggle").textContent = theme === "dark" ? "Açık mod" : "Koyu mod";
+  document.getElementById("theme-toggle").setAttribute("aria-checked", String(theme === "dark"));
 }
 
 function initTheme() {
@@ -858,6 +881,10 @@ document.getElementById("undo").addEventListener("click", undo);
 document.getElementById("clear").addEventListener("click", clearCalc);
 document.getElementById("copy").addEventListener("click", copyResult);
 initTheme();
+document.getElementById("graph-examples").innerHTML = [
+  ["CH₄ + 2O₂ → CO₂ + 2H₂O", -802],
+  ["2H₂O → 2H₂ + O₂", 482]
+].map(([name, delta]) => `<div class="card"><h3>${name}</h3>${energyChart(delta)}</div>`).join("");
 
 renderTable();
 renderExamples();
