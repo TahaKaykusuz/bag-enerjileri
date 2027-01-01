@@ -235,3 +235,26 @@ footer {
 .symbols button { border: 1px solid var(--line); background: white; border-radius: 0.5rem; padding: 0.25rem 0.6rem; cursor: pointer; }
 .q textarea { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.6rem; margin-bottom: 0.4rem; resize: vertical; }
 .feedback ol { margin: 0.35rem 0 0; padding-left: 1.2rem; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.tools button:disabled { opacity: 0.45; cursor: default; }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8ede9;
+  --muted: #a3b0a8;
+  --paper: #121715;
+  --card: #1b2320;
+  --line: #34403a;
+  --teal: #4cc2b0;
+  --copper: #e8895f;
+  --good: #4cc2b0;
+  --bad: #f08a6a;
+}
+[data-theme="dark"] body { background: var(--paper); }
+[data-theme="dark"] .top { background: rgba(18, 23, 21, 0.92); }
+[data-theme="dark"] :is(.search input, .row select, .row input, textarea, .table-wrap, .presets button, .text-btn, .symbols button) { background: #222c28; color: var(--ink); }
+[data-theme="dark"] :is(.note, .math, .options label:hover, tbody tr:hover, nav a:hover) { background: #26322d; }
+[data-theme="dark"] :is(.text-btn, nav a:hover) { color: var(--teal); }
+[data-theme="dark"] .formula { background: #26322d; }
+[data-theme="dark"] :is(.presets button[aria-pressed="true"], .check button) { background: var(--teal); color: #0d1715; }

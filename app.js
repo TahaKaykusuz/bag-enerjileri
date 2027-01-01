@@ -628,6 +628,80 @@ function paint() {
   paintResult();
 }
 
+// Geri alma için hesap makinesinin önceki durumları
+const past = [];
+
+function remember() {
+  past.push(JSON.stringify(state));
+  document.getElementById("undo").disabled = false;
+}
+
+function undo() {
+  if (!past.length) return;
+  Object.assign(state, JSON.parse(past.pop()));
+  document.getElementById("undo").disabled = past.length === 0;
+  paint();
+}
+
+function clearCalc() {
+  if (!state.broken.length && !state.formed.length) return;
+  remember();
+  state.broken = [];
+  state.formed = [];
+  state.preset = null;
+  paint();
+}
+
+function resultText() {
+  const lines = (side, title) => [
+    `${title}:`,
+    ...state[side].map((row) => `  ${row.n} × ${byId[row.id].label} = ${row.n} × ${byId[row.id].energy} = ${row.n * byId[row.id].energy} kJ`),
+    `  Toplam: ${sum(side)} kJ`
+  ];
+  const delta = sum("broken") - sum("formed");
+  const kind = delta < 0 ? "ekzotermik" : delta > 0 ? "endotermik" : "ısı alışverişi yok";
+  return [
+    ...lines("broken", "Kırılan bağlar"),
+    ...lines("formed", "Oluşan bağlar"),
+    `ΔH = ${sum("broken")} − ${sum("formed")} = ${delta > 0 ? "+" : ""}${delta} kJ (${kind})`
+  ].join("\n");
+}
+
+async function copyResult() {
+  const button = document.getElementById("copy");
+  const text = resultText();
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(text);
+  } catch {
+    const area = document.createElement("textarea");
+    area.value = text;
+    document.body.append(area);
+    area.select();
+    ok = document.execCommand("copy");
+    area.remove();
+  }
+  button.textContent = ok ? "Kopyalandı ✓" : "Kopyalanamadı";
+  setTimeout(() => { button.textContent = "Sonucu kopyala"; }, 1500);
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  document.getElementById("theme-toggle").textContent = theme === "dark" ? "Açık mod" : "Koyu mod";
+}
+
+function initTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch {}
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(saved || (prefersDark ? "dark" : "light"));
+  document.getElementById("theme-toggle").addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch {}
+  });
+}
+
 function loadPreset(id) {
   const preset = PRESETS.find((p) => p.id === id);
   state.broken = preset.broken.map((row) => ({ ...row }));
@@ -686,9 +760,13 @@ document.getElementById("hesap").addEventListener("click", (e) => {
   const add = e.target.closest("[data-add]");
   if (add) addRow(add.dataset.add);
   const preset = e.target.closest("[data-preset]");
-  if (preset) loadPreset(preset.dataset.preset);
+  if (preset) {
+    remember();
+    loadPreset(preset.dataset.preset);
+  }
   const remove = e.target.closest("[data-remove]");
   if (remove) {
+    remember();
     state[remove.dataset.remove].splice(Number(remove.dataset.i), 1);
     state.preset = null;
     paint();
@@ -775,6 +853,11 @@ document.getElementById("open").addEventListener("click", (e) => {
 });
 
 document.getElementById("reset-open").addEventListener("click", renderOpen);
+
+document.getElementById("undo").addEventListener("click", undo);
+document.getElementById("clear").addEventListener("click", clearCalc);
+document.getElementById("copy").addEventListener("click", copyResult);
+initTheme();
 
 renderTable();
 renderExamples();
