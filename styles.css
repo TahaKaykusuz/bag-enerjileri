@@ -284,24 +284,6 @@ footer {
 [data-theme="dark"] .switch .sun { opacity: 0; transform: translateX(28px); }
 [data-theme="dark"] .switch .moon { opacity: 1; transform: translateX(28px); }
 
-/* Yüksek kontrast: açık ve koyu temayla birlikte çalışır */
-:root[data-contrast="high"] {
-  --ink: #000; --muted: #000; --paper: #fff; --card: #fff; --line: #000;
-  --teal: #003fa3; --teal-deep: #002566; --copper: #8a3b00; --good: #003fa3; --bad: #8a3b00;
-}
-:root[data-contrast="high"][data-theme="dark"] {
-  --ink: #fff; --muted: #fff; --paper: #000; --card: #000; --line: #fff;
-  --teal: #ffe600; --copper: #6fd3ff; --good: #ffe600; --bad: #6fd3ff;
-}
-[data-contrast="high"] body, [data-contrast="high"] .top { background: var(--paper); }
-[data-contrast="high"] :is(.note, .math, .formula, .result, .table-wrap, tbody tr:hover, .options label:hover, nav a:hover, input, select, textarea, .text-btn, .presets button, .symbols button) { background: var(--paper); color: var(--ink); border: 2px solid var(--line); }
-[data-contrast="high"] :is(.card, details, .q) { border-width: 2px; box-shadow: none; }
-[data-contrast="high"] :is(.work, .eyebrow, .kicker, .tag) { color: var(--ink); }
-[data-contrast="high"] :is(#contrast-toggle[aria-pressed="true"], .presets button[aria-pressed="true"], .check button) { background: var(--ink); color: var(--paper); }
-[data-contrast="high"] a { text-decoration: underline; }
-[data-contrast="high"] :focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
-/* Doğru ve yanlış yalnızca renkle ayrılmaz */
-[data-contrast="high"] .q.correct { border: 4px solid var(--good); }
-[data-contrast="high"] .q.wrong { border: 4px dashed var(--bad); }
-[data-contrast="high"] .q.correct > p:first-of-type::before { content: "✓ "; }
-[data-contrast="high"] .q.wrong > p:first-of-type::before { content: "✗ "; }
+.footnote { font-size: 0.82rem; color: var(--muted); }
+.filters { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem; }
+.filters select { font: inherit; padding: 0.35rem 0.6rem; border-radius: 0.65rem; border: 1px solid var(--line); background: var(--card); color: var(--ink); margin-left: 0.3rem; }

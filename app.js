@@ -29,7 +29,15 @@ const BONDS = [
   { id: "F-F", label: "F–F", energy: 159, note: "Flor gazı" },
   { id: "Cl-Cl", label: "Cl–Cl", energy: 242, note: "Klor gazı" },
   { id: "Br-Br", label: "Br–Br", energy: 193, note: "Brom" },
-  { id: "I-I", label: "I–I", energy: 151, note: "İyot" }
+  { id: "I-I", label: "I–I", energy: 151, note: "İyot" },
+  { id: "Si-O", label: "Si–O", energy: 452, note: "Silikatlar, cam, kum" },
+  { id: "H-S", label: "S–H", energy: 347, note: "Hidrojen sülfür, tiyoller" },
+  { id: "S=O", label: "S=O", energy: 523, note: "Kükürt oksitleri" },
+  { id: "P-Cl", label: "P–Cl", energy: 330, note: "Fosfor klorürleri" },
+  { id: "C-S", label: "C–S", energy: 259, note: "Organik kükürt bileşikleri" },
+  { id: "C-I", label: "C–I", energy: 240, note: "İyotlu organikler" },
+  { id: "N-Cl", label: "N–Cl", energy: 200, note: "Kloraminler" },
+  { id: "O-F", label: "O–F", energy: 190, note: "Oksijen florürleri" }
 ];
 
 const PRESETS = [
@@ -524,6 +532,25 @@ const OPEN = [
  }
 ];
 
+// Her soruya ipucu, konu ve zorluk ekler
+const META = [["Tanımda madde miktarına ve hâline bak.", "kavram", "easy"], ["ΔH = kırılan − oluşan sırasını düşün.", "kavram", "easy"], ["Sayının işaretine bak.", "kavram", "easy"], ["CO₂’nin yapısını çiz.", "sayma", "easy"], ["Katsayıyı unutma.", "sayma", "easy"], ["Aynı bağ her molekülde aynı mıdır?", "kavram", "easy"], ["Atomlar birbirini çekiyor mu?", "kavram", "easy"], ["Bağ kırmanın tersini düşün.", "kavram", "easy"], ["İşaret artıysa ısı hangi yöne gider?", "kavram", "easy"], ["ΔH eksi olması için hangi toplam büyük olmalı?", "kavram", "easy"], ["Enerjinin madde miktarına oranıdır.", "kavram", "easy"], ["Bağ sayısı arttıkça enerji nasıl değişir?", "kavram", "easy"], ["Azot oktete ulaşmak için kaç çift ortaklaşır?", "kavram", "easy"], ["Tablodaki üçlü bağlara bak.", "kavram", "easy"], ["Yalnız çiftleri çok olan tekli bağlara bak.", "kavram", "easy"], ["Küçük halojen kısa bağ yapar.", "kavram", "easy"], ["F₂ beklenenden zayıftır.", "kavram", "easy"], ["Karbon kaç bağ yapar?", "sayma", "easy"], ["Azot kaç bağ yapar?", "sayma", "easy"], ["Oksijen kaç bağ yapar?", "sayma", "easy"], ["C–C bağını da say.", "sayma", "easy"], ["Her karbondaki hidrojeni say.", "sayma", "easy"], ["Mol sayısıyla çarp.", "sayma", "easy"], [null, "dh", "medium"], [null, "dh", "medium"], [null, "dh", "medium"], [null, "dh", "medium"], [null, "dh", "medium"], [null, "dh", "hard"], [null, "dh", "hard"], [null, "dh", "medium"], [null, "dh", "medium"], ["Katsayı neyi gösterir?", "kavram", "easy"], ["Tablo değerleri nasıl elde edilir?", "kavram", "easy"]];
+QUIZ.forEach((item, i) => {
+  const [hint, topic, level] = META[i];
+  const plan = item.steps[0].split(" = ")[0];
+  Object.assign(item, { hint: hint || `Önce kırılan bağları yaz. ${plan}`, topic, level });
+});
+QUIZ.push(...[{"q": "H₂ + Cl₂ → 2HCl, ΔH = −184 kJ, H–H = 436, Cl–Cl = 242. H–Cl kaç kJ/mol?", "options": ["431", "862", "247", "678"], "answer": 0, "why": "x = 431", "steps": ["Kırılan: 678 kJ", "−184 = 678 − 2x", "x = 431"], "hint": "Oluşan 2 tane H–Cl var; bilinmeyene 2x de.", "topic": "ters", "level": "hard"}, {"q": "H₂ + F₂ → 2HF, ΔH = −535 kJ, H–H = 436, H–F = 565. F–F kaç kJ/mol?", "options": ["159", "595", "1130", "242"], "answer": 0, "why": "x = 159", "steps": ["Oluşan: 2 × 565 = 1130", "−535 = (436 + x) − 1130", "x = 159"], "hint": "Bu kez bilinmeyen kırılan taraftadır.", "topic": "ters", "level": "hard"}, {"q": "H₂ + Br₂ → 2HBr, ΔH = −103 kJ, Br–Br = 193, H–Br = 366. H–H kaç kJ/mol?", "options": ["436", "629", "732", "539"], "answer": 0, "why": "x = 436", "steps": ["Oluşan: 2 × 366 = 732", "−103 = (x + 193) − 732", "x = 436"], "hint": "Önce oluşan bağların toplamını bul.", "topic": "ters", "level": "hard"}, {"q": "N₂ + 3H₂ → 2NH₃, ΔH = −97 kJ, N≡N = 941, H–H = 436. N–H kaç kJ/mol?", "options": ["391", "782", "1173", "358"], "answer": 0, "why": "x = 391", "steps": ["Kırılan: 941 + 1308 = 2249", "−97 = 2249 − 6x", "x = 391"], "hint": "2 NH₃’te kaç N–H bağı olduğunu say.", "topic": "ters", "level": "hard"}, {"q": "2H₂ + O₂ → 2H₂O, ΔH = −482 kJ, H–H = 436, O–H = 463. O=O kaç kJ/mol?", "options": ["498", "1370", "982", "146"], "answer": 0, "why": "x = 498", "steps": ["Oluşan: 4 × 463 = 1852", "−482 = (872 + x) − 1852", "x = 498"], "hint": "H–H bağını 2 ile çarpmayı unutma.", "topic": "ters", "level": "hard"}, {"q": "CH₄ + 2O₂ → CO₂ + 2H₂O, ΔH = −802 kJ, O=O = 498, C=O = 799, O–H = 463. C–H kaç kJ/mol?", "options": ["413", "1652", "662", "347"], "answer": 0, "why": "x = 413", "steps": ["Oluşan: 1598 + 1852 = 3450", "−802 = (4x + 996) − 3450", "x = 413"], "hint": "CH₄’te 4 tane C–H vardır.", "topic": "ters", "level": "hard"}, {"q": "H₂ + Cl₂ → 2HCl için ΔH = −184 kJ. 4 g H₂ tepkimeye girerse kaç kJ ısı çıkar? (H = 1)", "options": ["368", "184", "736", "92"], "answer": 0, "why": "2 × 184 = 368 kJ", "steps": ["n = 4 / 2 = 2 mol H₂", "2 × 184 = 368 kJ"], "hint": "Önce kütleyi mole çevir: n = m / M", "topic": "kutle", "level": "hard"}, {"q": "H₂ + Cl₂ → 2HCl için ΔH = −184 kJ. 1 g H₂ için kaç kJ ısı çıkar? (H = 1)", "options": ["92", "184", "368", "46"], "answer": 0, "why": "0,5 × 184 = 92 kJ", "steps": ["n = 1 / 2 = 0,5 mol", "0,5 × 184 = 92 kJ"], "hint": "H₂’nin mol kütlesi 2 g/mol’dür.", "topic": "kutle", "level": "hard"}, {"q": "CH₄ yanarken (su gaz) ΔH = −802 kJ/mol. 8 g CH₄ kaç kJ ısı verir? (C = 12, H = 1)", "options": ["401", "802", "1604", "200,5"], "answer": 0, "why": "0,5 × 802 = 401 kJ", "steps": ["n = 8 / 16 = 0,5 mol", "0,5 × 802 = 401 kJ"], "hint": "CH₄’ün mol kütlesini bul.", "topic": "kutle", "level": "hard"}, {"q": "CH₄ yanarken (su gaz) ΔH = −802 kJ/mol. 32 g CH₄ kaç kJ ısı verir? (C = 12, H = 1)", "options": ["1604", "802", "401", "3208"], "answer": 0, "why": "2 × 802 = 1604 kJ", "steps": ["n = 32 / 16 = 2 mol", "2 × 802 = 1604 kJ"], "hint": "32 g kaç mol CH₄ eder?", "topic": "kutle", "level": "hard"}, {"q": "2H₂ + O₂ → 2H₂O(g), ΔH = −482 kJ. 9 g su buharı oluşurken kaç kJ ısı çıkar? (H = 1, O = 16)", "options": ["120,5", "241", "482", "60,25"], "answer": 0, "why": "0,5 mol için 120,5 kJ", "steps": ["n = 9 / 18 = 0,5 mol H₂O", "2 mol H₂O için 482 kJ", "0,5 mol için 120,5 kJ"], "hint": "482 kJ, 2 mol su içindir.", "topic": "kutle", "level": "hard"}, {"q": "N₂ + 3H₂ → 2NH₃, ΔH = −97 kJ. 28 g N₂ harcanırsa kaç kJ ısı çıkar? (N = 14)", "options": ["97", "194", "48,5", "291"], "answer": 0, "why": "ΔH = −97 kJ, yani 97 kJ ısı", "steps": ["n = 28 / 28 = 1 mol N₂", "ΔH = −97 kJ, yani 97 kJ ısı"], "hint": "N₂’nin mol kütlesi 28 g/mol’dür.", "topic": "kutle", "level": "hard"}]);
+const OPEN_META = [["dh", "medium"], ["dh", "medium"], ["dh", "medium"], ["dh", "medium"], ["dh", "medium"], ["dh", "hard"], ["dh", "hard"], ["dh", "medium"], ["dh", "hard"], ["dh", "medium"], ["dh", "hard"], ["ters", "hard"], ["ters", "hard"], ["kutle", "hard"], ["kutle", "hard"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"], ["kavram", "easy"]];
+OPEN.forEach((item, i) => { [item.topic, item.level] = OPEN_META[i]; });
+OPEN.push(...[{"q": "CH₄ yanarken (su gaz) ΔH = −802 kJ/mol. 16 g CH₄ yanarsa kaç kJ ısı çıkar? (C = 12, H = 1)", "steps": ["n = 16 / 16 = 1 mol", "802 kJ ısı çıkar."], "topic": "kutle", "level": "hard"}, {"q": "H₂ + Cl₂ → 2HCl, ΔH = −184 kJ. 71 g Cl₂ tepkimeye girerse kaç kJ ısı çıkar? (Cl = 35,5)", "steps": ["n = 71 / 71 = 1 mol Cl₂", "184 kJ ısı çıkar."], "topic": "kutle", "level": "hard"}]);
+
+// Seçili zorluk ve konuya uyan sorular
+function filtered(list) {
+  const level = document.getElementById("level").value;
+  const topic = document.getElementById("topic").value;
+  return list.filter((q) => (!level || q.level === level) && (!topic || q.topic === topic));
+}
+
 const byId = Object.fromEntries(BONDS.map((b) => [b.id, b]));
 
 // Farklı tire türlerini tek tip yapar: "H-Cl" ile "H–Cl" aynı sayılır.
@@ -756,7 +783,7 @@ function shuffle(list) {
 
 // Rastgele sorular seçer ve şıkların yerini de karıştırır.
 function pickQuiz() {
-  return shuffle(QUIZ).slice(0, QUIZ_SIZE).map((item) => {
+  return shuffle(filtered(QUIZ)).slice(0, QUIZ_SIZE).map((item) => {
     const options = shuffle(item.options);
     return { ...item, options, answer: options.indexOf(item.options[item.answer]) };
   });
@@ -774,7 +801,7 @@ function renderQuiz() {
       </div>
       <div class="feedback" hidden></div>
     </fieldset>
-  `).join("") + `<div class="check"><button type="submit">Kontrol et</button></div>`;
+  `).join("") + (activeQuiz.length ? `<div class="check"><button type="submit">Kontrol et</button></div>` : `<p class="muted">Bu seçimde test sorusu yok. Başka bir seçim yap.</p>`);
 }
 
 document.getElementById("bond-search").addEventListener("input", (e) => renderTable(e.target.value));
@@ -819,14 +846,28 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
     box.classList.toggle("correct", Boolean(ok));
     box.classList.toggle("wrong", !ok);
     feedback.hidden = false;
-    const head = ok ? "Doğru!" : `Doğru cevap: ${item.options[item.answer]}.`;
-    feedback.innerHTML = `<b>${head}</b>${stepList(item.steps)}`;
+    feedback.innerHTML = ok
+      ? `<b>Doğru!</b>${stepList(item.steps)}`
+      : `<b>${chosen ? "Yanlış." : "Boş bıraktın."}</b> İpucu: ${item.hint}<br><button type="button" class="text-btn" data-solve="${i}">Çözümü göster</button>`;
     if (ok) correct += 1;
   });
   const score = document.getElementById("score");
   score.hidden = false;
   score.textContent = `${correct} / ${activeQuiz.length} doğru`;
 });
+
+document.getElementById("quiz").addEventListener("click", (e) => {
+  const button = e.target.closest("[data-solve]");
+  if (!button) return;
+  const item = activeQuiz[Number(button.dataset.solve)];
+  button.parentElement.innerHTML = `<b>Doğru cevap: ${item.options[item.answer]}.</b>${stepList(item.steps)}`;
+});
+
+["level", "topic"].forEach((id) => document.getElementById(id).addEventListener("change", () => {
+  renderQuiz();
+  renderOpen();
+  document.getElementById("score").hidden = true;
+}));
 
 document.getElementById("reset-quiz").addEventListener("click", () => {
   renderQuiz();
@@ -846,7 +887,7 @@ function symbolsFor(text) {
 }
 
 function renderOpen() {
-  const picked = shuffle(OPEN).slice(0, QUIZ_SIZE);
+  const picked = shuffle(filtered(OPEN)).slice(0, QUIZ_SIZE);
   document.getElementById("open").innerHTML = picked.map((item, i) => `
     <div class="q">
       <p>${i + 1}. ${item.q}</p>
@@ -857,7 +898,7 @@ function renderOpen() {
       <button type="button" class="text-btn" data-show>Çözümü göster</button>
       <div class="feedback" hidden>${stepList(item.steps)}</div>
     </div>
-  `).join("");
+  `).join("") || `<p class="muted">Bu seçimde açık uçlu soru yok.</p>`;
 }
 
 document.getElementById("open").addEventListener("click", (e) => {
@@ -887,20 +928,3 @@ renderExamples();
 renderOpen();
 renderQuiz();
 loadPreset("hcl");
-
-// Yüksek kontrast modu (seçim tarayıcıda hatırlanır)
-(function () {
-  const button = document.getElementById("contrast-toggle");
-  const apply = (on) => {
-    document.documentElement.dataset.contrast = on ? "high" : "";
-    button.setAttribute("aria-pressed", String(on));
-  };
-  let on = false;
-  try { on = localStorage.getItem("contrast") === "high"; } catch {}
-  apply(on);
-  button.addEventListener("click", () => {
-    on = !on;
-    apply(on);
-    try { localStorage.setItem("contrast", on ? "high" : ""); } catch {}
-  });
-})();

@@ -22,7 +22,6 @@
       <a href="#hesap">Hesap</a>
       <a href="#ornekler">Örnekler</a>
       <a href="#test">Test</a>
-      <button type="button" class="text-btn" id="contrast-toggle" aria-pressed="false">Yüksek kontrast</button>
       <button type="button" class="text-btn" id="lang-toggle">EN</button>
       <button type="button" class="switch" id="theme-toggle" role="switch" aria-label="Koyu mod">
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
@@ -133,6 +132,8 @@
           <tbody id="bond-table"></tbody>
         </table>
       </div>
+      <p class="footnote">Dipnot: Değerler 25 °C’de gaz hâli için ortalama bağ enerjileridir. Kaynaktan kaynağa birkaç kJ/mol, bazı bağlarda daha fazla fark olabilir.</p>
+      <p class="footnote">Yeni eklenen bağların kaynağı: Chemistry LibreTexts bağ enerjisi tabloları.</p>
     </section>
 
     <section id="hesap">
@@ -177,11 +178,19 @@
       <div class="section-head">
         <h2>Kendini yokla</h2>
       </div>
+      <div class="filters">
+        <label>Zorluk
+          <select id="level"><option value="">Tümü</option><option value="easy">Kolay</option><option value="medium">Orta</option><option value="hard">Zor</option></select>
+        </label>
+        <label>Konu
+          <select id="topic"><option value="">Tüm konular</option><option value="kavram">Kavram</option><option value="sayma">Bağ sayma</option><option value="dh">ΔH hesabı</option><option value="ters">Sadece ters hesap</option><option value="kutle">Sadece kütle-ısı</option></select>
+        </label>
+      </div>
       <div class="section-head">
         <h3>1. Bölüm: Test</h3>
         <button type="button" class="text-btn" id="reset-quiz">Yeni sorular getir</button>
       </div>
-      <p class="muted">Her açılışta soru havuzundan rastgele 10 soru gelir.</p>
+      <p class="muted">Seçimine uyan sorulardan en fazla 10 tanesi rastgele gelir.</p>
       <form id="quiz"></form>
       <p class="score" id="score" hidden></p>
 
