@@ -136,16 +136,49 @@ const QUIZ = [
       "ΔH her zaman sıfırdır"
     ],
     answer: 1,
-    why: "Ders tabloları ortalama bağ enerjisidir; bu yüzden deneysel ΔH’den sapma olabilir."
-  }
+    why: "Tablolardaki değerler ortalama bağ enerjisidir; bu yüzden deneysel ΔH’den sapma olabilir."
+  },
+  {"q": "Bir bağı koparmak için ne gerekir?", "options": ["Enerji almak", "Enerji vermek", "Sıcaklığı düşürmek", "Hiç enerji gerekmez"], "answer": 0, "why": "Bağ kırılması her zaman enerji ister."},
+  {"q": "Atomlar arasında yeni bir bağ oluşurken ne olur?", "options": ["Enerji açığa çıkar", "Enerji soğurulur", "Enerji değişmez", "Kütle iki katına çıkar"], "answer": 0, "why": "Bağ oluşumu enerji verir."},
+  {"q": "ΔH > 0 olan tepkimeye ne denir?", "options": ["Endotermik", "Ekzotermik", "Nötrleşme", "Yanma"], "answer": 0, "why": "Pozitif ΔH, ısı alındığını gösterir."},
+  {"q": "Ekzotermik bir tepkimede hangisi doğrudur?", "options": ["Oluşan bağların toplam enerjisi daha büyüktür", "Kırılan bağların toplam enerjisi daha büyüktür", "İki toplam eşittir", "Hiç bağ kırılmaz"], "answer": 0, "why": "ΔH = kırılan − oluşan negatif olduğuna göre oluşan toplamı daha büyüktür."},
+  {"q": "Bağ enerjisi birimi çoğunlukla hangisidir?", "options": ["kJ/mol", "g/mol", "mol/L", "atm"], "answer": 0, "why": "Bağ enerjisi mol başına kilojoule ile verilir."},
+  {"q": "Hangisinde karbon–karbon bağ enerjisi en yüksektir?", "options": ["C≡C", "C=C", "C–C", "Üçü de eşittir"], "answer": 0, "why": "C≡C 839, C=C 614, C–C 347 kJ/mol."},
+  {"q": "N₂ molekülündeki bağ hangisidir?", "options": ["Üçlü bağ", "Tekli bağ", "İkili bağ", "İyonik bağ"], "answer": 0, "why": "N₂ yapısı N≡N şeklindedir."},
+  {"q": "Tablodaki en yüksek bağ enerjisi hangisine aittir?", "options": ["C≡O", "N≡N", "C≡C", "H–F"], "answer": 0, "why": "C≡O 1072 kJ/mol ile en yüksektir."},
+  {"q": "Tablodaki en düşük bağ enerjisi hangisine aittir?", "options": ["O–O", "F–F", "I–I", "N–N"], "answer": 0, "why": "O–O 146 kJ/mol’dür."},
+  {"q": "Hangi bağ en güçlüdür?", "options": ["H–F", "H–Cl", "H–Br", "H–I"], "answer": 0, "why": "H–F 565 kJ/mol ile bu dördünün en güçlüsüdür."},
+  {"q": "Hangi halojen molekülünün bağ enerjisi en yüksektir?", "options": ["Cl₂", "F₂", "Br₂", "I₂"], "answer": 0, "why": "Cl–Cl 242, Br–Br 193, F–F 159, I–I 151 kJ/mol."},
+  {"q": "Bir CH₄ molekülünde kaç tane C–H bağı vardır?", "options": ["4", "1", "2", "5"], "answer": 0, "why": "Karbon dört hidrojene bağlıdır."},
+  {"q": "Bir NH₃ molekülünde kaç tane N–H bağı vardır?", "options": ["3", "1", "2", "4"], "answer": 0, "why": "Azot üç hidrojene bağlıdır."},
+  {"q": "Bir H₂O molekülünde kaç tane O–H bağı vardır?", "options": ["2", "1", "3", "4"], "answer": 0, "why": "Yapı H–O–H şeklindedir."},
+  {"q": "Bir C₂H₆ molekülünde toplam kaç bağ vardır?", "options": ["7", "6", "8", "5"], "answer": 0, "why": "6 tane C–H ve 1 tane C–C bağı vardır."},
+  {"q": "Bir C₂H₄ molekülünde kaç tane C–H bağı vardır?", "options": ["4", "2", "5", "6"], "answer": 0, "why": "Her karbona iki hidrojen bağlıdır."},
+  {"q": "2 mol H₂O molekülünde toplam kaç mol O–H bağı vardır?", "options": ["4", "2", "1", "6"], "answer": 0, "why": "Her molekülde 2 bağ: 2 × 2 = 4 mol."},
+  {"q": "H₂ + F₂ → 2HF tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["−535", "+535", "−30", "−1130"], "answer": 0, "why": "(436 + 159) − (2 × 565) = −535 kJ."},
+  {"q": "H₂ + Br₂ → 2HBr tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["−103", "+103", "−263", "−732"], "answer": 0, "why": "(436 + 193) − (2 × 366) = −103 kJ."},
+  {"q": "H₂ + I₂ → 2HI tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["−11", "+11", "−288", "−598"], "answer": 0, "why": "(436 + 151) − (2 × 299) = −11 kJ."},
+  {"q": "2HCl → H₂ + Cl₂ tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["+184", "−184", "+247", "−247"], "answer": 0, "why": "(2 × 431) − (436 + 242) = +184 kJ."},
+  {"q": "C₂H₄ + H₂ → C₂H₆ tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["−123", "+123", "−536", "+290"], "answer": 0, "why": "(C=C + H–H) − (C–C + 2 C–H) = 1050 − 1173 = −123 kJ."},
+  {"q": "C₂H₂ + 2H₂ → C₂H₆ tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["−288", "+288", "−123", "−1999"], "answer": 0, "why": "(839 + 2×436) − (347 + 4×413) = 1711 − 1999 = −288 kJ."},
+  {"q": "CH₄ + Cl₂ → CH₃Cl + HCl tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["−115", "+115", "−770", "+655"], "answer": 0, "why": "(413 + 242) − (339 + 431) = −115 kJ."},
+  {"q": "2H₂O(g) → 2H₂ + O₂ tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["+482", "−482", "+241", "−1852"], "answer": 0, "why": "(4 × 463) − (2×436 + 498) = +482 kJ."},
+  {"q": "N₂ + O₂ → 2NO tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["+225", "−225", "+832", "−1214"], "answer": 0, "why": "(941 + 498) − (2 × 607) = +225 kJ."},
+  {"q": "Tepkime denklemindeki katsayı hesabı nasıl etkiler?", "options": ["İlgili bağ sayısını katsayıyla çarparız", "Katsayı dikkate alınmaz", "Bağ enerjisini katsayıya böleriz", "Yalnızca girenlerde kullanılır"], "answer": 0, "why": "Katsayı, molekül ve dolayısıyla bağ sayısını belirler."},
+  {"q": "Bağ enerjisiyle bulunan ΔH neden deneysel değerden biraz farklı olabilir?", "options": ["Ortalama değerler kullanıldığı için", "Enerji korunmadığı için", "Katsayılar önemsiz olduğu için", "Bağlar hiç kırılmadığı için"], "answer": 0, "why": "Aynı bağın enerjisi moleküle göre biraz değişir."}
 ];
 
 const byId = Object.fromEntries(BONDS.map((b) => [b.id, b]));
 
+// Farklı tire türlerini tek tip yapar: "H-Cl" ile "H–Cl" aynı sayılır.
+function normalize(text) {
+  return text.toLocaleLowerCase("tr").replace(/[‐-―−]/g, "-");
+}
+
 function renderTable(query = "") {
-  const q = query.trim().toLocaleLowerCase("tr");
+  const q = normalize(query.trim());
   const rows = BONDS.filter((b) => {
-    const blob = `${b.label} ${b.note} ${b.energy}`.toLocaleLowerCase("tr");
+    const blob = normalize(`${b.label} ${b.id} ${b.note} ${b.energy}`);
     return blob.includes(q);
   });
   document.getElementById("bond-table").innerHTML = rows.map((b) => `
@@ -242,8 +275,29 @@ function renderExamples() {
   `).join("");
 }
 
+const QUIZ_SIZE = 10;
+let activeQuiz = [];
+
+function shuffle(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+// Rastgele sorular seçer ve şıkların yerini de karıştırır.
+function pickQuiz() {
+  return shuffle(QUIZ).slice(0, QUIZ_SIZE).map((item) => {
+    const options = shuffle(item.options);
+    return { ...item, options, answer: options.indexOf(item.options[item.answer]) };
+  });
+}
+
 function renderQuiz() {
-  document.getElementById("quiz").innerHTML = QUIZ.map((item, i) => `
+  activeQuiz = pickQuiz();
+  document.getElementById("quiz").innerHTML = activeQuiz.map((item, i) => `
     <fieldset class="q" data-q="${i}">
       <p>${i + 1}. ${item.q}</p>
       <div class="options">
@@ -286,7 +340,7 @@ document.getElementById("hesap").addEventListener("change", (e) => {
 document.getElementById("quiz").addEventListener("submit", (e) => {
   e.preventDefault();
   let correct = 0;
-  QUIZ.forEach((item, i) => {
+  activeQuiz.forEach((item, i) => {
     const box = document.querySelector(`[data-q="${i}"]`);
     const chosen = box.querySelector("input:checked");
     const feedback = box.querySelector(".feedback");
@@ -299,7 +353,7 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
   });
   const score = document.getElementById("score");
   score.hidden = false;
-  score.textContent = `${correct} / ${QUIZ.length} doğru`;
+  score.textContent = `${correct} / ${activeQuiz.length} doğru`;
 });
 
 document.getElementById("reset-quiz").addEventListener("click", () => {

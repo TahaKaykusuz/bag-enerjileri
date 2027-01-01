@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bağ Enerjileri · 11. Sınıf Kimya</title>
-  <meta name="description" content="11. sınıf kimya: bağ enerjisi, ΔH hesabı, ortalama bağ enerjisi tablosu ve çözümlü örnekler.">
+  <title>Bağ Enerjileri · Kimya Başvuru Sayfası</title>
+  <meta name="description" content="Unuttuğunda açıp bakabileceğin kimya sayfası: bağ enerjisi, ΔH hesabı, ortalama bağ enerjisi tablosu ve çözümlü örnekler.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,11 +12,11 @@
     <div class="brand">
       <span class="mark" aria-hidden="true">H—Cl</span>
       <div>
-        <p class="eyebrow">11. sınıf kimya</p>
         <h1>Bağ enerjileri</h1>
       </div>
     </div>
     <nav>
+      <a href="#ozet">Özet</a>
       <a href="#anlatim">Anlatım</a>
       <a href="#tablo">Tablo</a>
       <a href="#hesap">Hesap</a>
@@ -39,13 +39,26 @@
         </div>
       </div>
       <aside class="card note">
-        <h3>Sınavda kullanacağın işaret</h3>
+        <h3>İşaret ne anlatır?</h3>
         <ul>
           <li><strong>ΔH &lt; 0</strong> ekzotermik: ürünler daha kararlı, ısı açığa çıkar.</li>
           <li><strong>ΔH &gt; 0</strong> endotermik: bağ kırmak daha pahalı, ısı alınır.</li>
           <li>Birim çoğunlukla <strong>kJ</strong> veya <strong>kJ/mol</strong>.</li>
         </ul>
       </aside>
+    </section>
+
+    <section id="ozet">
+      <h2>Unuttuysan buradan bak</h2>
+      <div class="card">
+        <ul>
+          <li>Bağ kırmak enerji <strong>ister</strong>, bağ kurmak enerji <strong>verir</strong>.</li>
+          <li><strong>ΔH = kırılan − oluşan</strong></li>
+          <li>Sonuç eksiyse ekzotermik, artıysa endotermik.</li>
+          <li>Aynı atomlar arasında genelde üçlü bağ &gt; ikili bağ &gt; tekli bağ (enerji olarak).</li>
+          <li>Katsayıları ve her moleküldeki bağ sayısını çarpmayı unutma.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="anlatim">
@@ -59,7 +72,7 @@
             biraz farklı olabilir. Bu yüzden hesap, deneysel ΔH’ye yakınsar ama her zaman birebir eşit olmaz.
           </p>
           <p>
-            Hesap gaz hâlindeki türler içindir. Sıvı suyun oluşumu gibi hâller soruda ayrıca verilmediyse
+            Hesap gaz hâlindeki türler içindir. Sıvı suyun oluşumu gibi hâller ayrıca bir bilgi yoksa
             tablodaki gaz değerlerini kullan.
           </p>
         </article>
@@ -100,7 +113,7 @@
           <input id="bond-search" type="search" placeholder="H–Cl, C=O, azot…" autocomplete="off">
         </label>
       </div>
-      <p class="muted">Değerler 25 °C’de gaz hâli için derslerde kullanılan ortalama bağ enerjileridir (kJ/mol).</p>
+      <p class="muted">Değerler 25 °C’de gaz hâli için yaygın olarak kullanılan ortalama bağ enerjileridir (kJ/mol).</p>
       <div class="table-wrap">
         <table>
           <thead>
@@ -149,16 +162,17 @@
 
     <section id="test">
       <div class="section-head">
-        <h2>Kısa test</h2>
-        <button type="button" class="text-btn" id="reset-quiz">Testi sıfırla</button>
+        <h2>Kendini yokla</h2>
+        <button type="button" class="text-btn" id="reset-quiz">Yeni sorular getir</button>
       </div>
+      <p class="muted">Her açılışta soru havuzundan rastgele 10 soru gelir.</p>
       <form id="quiz"></form>
       <p class="score" id="score" hidden></p>
     </section>
   </main>
 
   <footer>
-    <p>Okul çalışması için hazırlandı. Tablo değerleri ortalama olduğu için deneysel oluşum entalpilerinden birkaç kJ sapma normaldir.</p>
+    <p>Bağ enerjilerini hatırlamak istediğinde açıp bakman için hazırlandı. Tablo değerleri ortalama olduğu için deneysel oluşum entalpilerinden birkaç kJ sapma normaldir.</p>
   </footer>
   <script src="app.js"></script>
 </body>
