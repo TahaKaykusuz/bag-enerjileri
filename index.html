@@ -163,16 +163,26 @@
     <section id="test">
       <div class="section-head">
         <h2>Kendini yokla</h2>
+      </div>
+      <div class="section-head">
+        <h3>1. Bölüm: Test</h3>
         <button type="button" class="text-btn" id="reset-quiz">Yeni sorular getir</button>
       </div>
       <p class="muted">Her açılışta soru havuzundan rastgele 10 soru gelir.</p>
       <form id="quiz"></form>
       <p class="score" id="score" hidden></p>
+
+      <div class="section-head part">
+        <h3>2. Bölüm: Açık uçlu</h3>
+        <button type="button" class="text-btn" id="reset-open">Yeni sorular getir</button>
+      </div>
+      <p class="muted">Rastgele 10 soru gelir. Cevabını yaz, sembol düğmelerini kullan, sonra adım adım çözümle karşılaştır.</p>
+      <div id="open"></div>
     </section>
   </main>
 
   <footer>
-    <p>Bağ enerjilerini hatırlamak istediğinde açıp bakman için hazırlandı. Tablo değerleri ortalama olduğu için deneysel oluşum entalpilerinden birkaç kJ sapma normaldir.</p>
+    <p>Tablo değerleri ortalama olduğu için deneysel oluşum entalpilerinden birkaç kJ sapma normaldir.</p>
   </footer>
   <script src="app.js"></script>
 </body>

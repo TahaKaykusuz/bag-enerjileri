@@ -229,3 +229,9 @@ footer {
   .top { align-items: flex-start; flex-direction: column; }
   main { width: min(1080px, calc(100% - 1.5rem)); }
 }
+
+.part { margin-top: 2.4rem; }
+.symbols { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.4rem 0; }
+.symbols button { border: 1px solid var(--line); background: white; border-radius: 0.5rem; padding: 0.25rem 0.6rem; cursor: pointer; }
+.q textarea { width: 100%; font: inherit; border: 1px solid var(--line); border-radius: 0.65rem; padding: 0.6rem; margin-bottom: 0.4rem; resize: vertical; }
+.feedback ol { margin: 0.35rem 0 0; padding-left: 1.2rem; }

@@ -78,7 +78,7 @@ const EXAMPLES = [
       <p>Kırılan: 4 × C–H + 2 × O=O = 4×413 + 2×498 = 1652 + 996 = <strong>2648 kJ</strong></p>
       <p>Oluşan: 2 × C=O(CO₂) + 4 × O–H = 2×799 + 4×463 = 1598 + 1852 = <strong>3450 kJ</strong></p>
       <p class="math">ΔH = 2648 − 3450 = <strong>−802 kJ</strong> → ekzotermik</p>
-      <p>Deneysel yanma entalpisi yaklaşık −890 kJ/mol’dür. Fark, ortalama bağ enerjisinden gelir.</p>
+      <p>Deneysel yanma entalpisi yaklaşık −890 kJ/mol’dür. Farkın büyük kısmı, deneysel değerde suyun sıvı olmasından gelir; ortalama bağ enerjileri de küçük bir sapma yaratır.</p>
     `
   },
   {
@@ -166,6 +166,362 @@ const QUIZ = [
   {"q": "N₂ + O₂ → 2NO tepkimesinin ΔH değeri kaç kJ’dür?", "options": ["+225", "−225", "+832", "−1214"], "answer": 0, "why": "(941 + 498) − (2 × 607) = +225 kJ."},
   {"q": "Tepkime denklemindeki katsayı hesabı nasıl etkiler?", "options": ["İlgili bağ sayısını katsayıyla çarparız", "Katsayı dikkate alınmaz", "Bağ enerjisini katsayıya böleriz", "Yalnızca girenlerde kullanılır"], "answer": 0, "why": "Katsayı, molekül ve dolayısıyla bağ sayısını belirler."},
   {"q": "Bağ enerjisiyle bulunan ΔH neden deneysel değerden biraz farklı olabilir?", "options": ["Ortalama değerler kullanıldığı için", "Enerji korunmadığı için", "Katsayılar önemsiz olduğu için", "Bağlar hiç kırılmadığı için"], "answer": 0, "why": "Aynı bağın enerjisi moleküle göre biraz değişir."}
+];
+
+const QUIZ_STEPS = [
+ [
+  "Tanım: bağ enerjisi, 1 mol bağı koparmak için gereken enerjidir.",
+  "Ölçüm gaz hâlindeki moleküller için yapılır."
+ ],
+ [
+  "Girenlerde bağ kırılır, bu enerji toplanır.",
+  "Ürünlerde bağ oluşur, bu enerji çıkarılır.",
+  "ΔH = kırılan − oluşan"
+ ],
+ [
+  "İşarete bak: −184 sıfırdan küçük.",
+  "ΔH < 0 ise ısı açığa çıkar: ekzotermik."
+ ],
+ [
+  "CO₂ yapısını yaz: O=C=O",
+  "C=O bağlarını say: 2"
+ ],
+ [
+  "Denklemde 2 mol HCl oluşur.",
+  "Her HCl’de 1 H–Cl bağı vardır.",
+  "2 × 1 = 2"
+ ],
+ [
+  "Bağın enerjisi moleküle göre biraz değişir.",
+  "Bu yüzden tabloda ortalaması verilir."
+ ],
+ [
+  "Bağlı atomlar birbirini çeker.",
+  "Onları ayırmak için dışarıdan enerji verilmelidir."
+ ],
+ [
+  "Atomlar bağ yapınca daha kararlı olur.",
+  "Aradaki enerji farkı dışarı verilir."
+ ],
+ [
+  "ΔH > 0 ise kırılan toplamı daha büyüktür.",
+  "Fark dışarıdan ısı olarak alınır: endotermik."
+ ],
+ [
+  "Ekzotermikte ΔH < 0.",
+  "kırılan − oluşan < 0",
+  "Demek ki oluşan > kırılan."
+ ],
+ [
+  "Bağ enerjisi, enerji / madde miktarı olarak verilir.",
+  "Birim: kJ/mol"
+ ],
+ [
+  "C–C = 347, C=C = 614, C≡C = 839",
+  "En büyüğü C≡C."
+ ],
+ [
+  "Azotun 5 değerlik elektronu vardır.",
+  "Oktet için 3 elektron çifti ortaklaşır: N≡N"
+ ],
+ [
+  "Büyük değerleri karşılaştır: C≡O 1072, N≡N 941, C≡N 887",
+  "En büyüğü C≡O."
+ ],
+ [
+  "Küçük değerleri karşılaştır: O–O 146, I–I 151, F–F 159, N–N 160",
+  "En küçüğü O–O."
+ ],
+ [
+  "H–F 565, H–Cl 431, H–Br 366, H–I 299",
+  "En büyüğü H–F."
+ ],
+ [
+  "Cl–Cl 242, Br–Br 193, F–F 159, I–I 151",
+  "En büyüğü Cl₂."
+ ],
+ [
+  "Karbon 4 bağ yapar.",
+  "4 bağın hepsi hidrojenle: 4 C–H"
+ ],
+ [
+  "Azot 3 bağ yapar.",
+  "3 bağın hepsi hidrojenle: 3 N–H"
+ ],
+ [
+  "Oksijen 2 bağ yapar.",
+  "İkisi de hidrojenle: 2 O–H"
+ ],
+ [
+  "C–C bağı: 1",
+  "C–H bağı: her karbonda 3, toplam 6",
+  "1 + 6 = 7"
+ ],
+ [
+  "C₂H₄ yapısı: H₂C=CH₂",
+  "Her karbonda 2 C–H: 2 × 2 = 4"
+ ],
+ [
+  "1 molekül H₂O’da 2 O–H vardır.",
+  "2 mol × 2 = 4 mol"
+ ],
+ [
+  "Kırılan bağlar: H–H + F–F = 436 + 159 = 595 kJ",
+  "Oluşan bağlar: 2 × H–F = 2 × 565 = 1130 kJ",
+  "ΔH = 595 − 1130 = −535 kJ"
+ ],
+ [
+  "Kırılan bağlar: H–H + Br–Br = 436 + 193 = 629 kJ",
+  "Oluşan bağlar: 2 × H–Br = 2 × 366 = 732 kJ",
+  "ΔH = 629 − 732 = −103 kJ"
+ ],
+ [
+  "Kırılan bağlar: H–H + I–I = 436 + 151 = 587 kJ",
+  "Oluşan bağlar: 2 × H–I = 2 × 299 = 598 kJ",
+  "ΔH = 587 − 598 = −11 kJ"
+ ],
+ [
+  "Kırılan bağlar: 2 × H–Cl = 2 × 431 = 862 kJ",
+  "Oluşan bağlar: H–H + Cl–Cl = 436 + 242 = 678 kJ",
+  "ΔH = 862 − 678 = +184 kJ"
+ ],
+ [
+  "Kırılan bağlar: C=C + H–H = 614 + 436 (C–H bağları iki tarafta ortak olduğu için 4’ü sayılmadı) = 1050 kJ",
+  "Oluşan bağlar: C–C + 2 × C–H = 347 + 826 = 1173 kJ",
+  "ΔH = 1050 − 1173 = −123 kJ"
+ ],
+ [
+  "Kırılan bağlar: C≡C + 2 × H–H = 839 + 872 (ortak 2 C–H sayılmadı) = 1711 kJ",
+  "Oluşan bağlar: C–C + 4 × C–H = 347 + 1652 = 1999 kJ",
+  "ΔH = 1711 − 1999 = −288 kJ"
+ ],
+ [
+  "Kırılan bağlar: C–H + Cl–Cl = 413 + 242 = 655 kJ",
+  "Oluşan bağlar: C–Cl + H–Cl = 339 + 431 = 770 kJ",
+  "ΔH = 655 − 770 = −115 kJ"
+ ],
+ [
+  "Kırılan bağlar: 4 × O–H = 4 × 463 = 1852 kJ",
+  "Oluşan bağlar: 2 × H–H + O=O = 872 + 498 = 1370 kJ",
+  "ΔH = 1852 − 1370 = +482 kJ"
+ ],
+ [
+  "Kırılan bağlar: N≡N + O=O = 941 + 498 = 1439 kJ",
+  "Oluşan bağlar: 2 × N=O = 2 × 607 = 1214 kJ",
+  "ΔH = 1439 − 1214 = +225 kJ"
+ ],
+ [
+  "Katsayı molekül sayısını gösterir.",
+  "Bağ sayısı = katsayı × bir moleküldeki bağ sayısı"
+ ],
+ [
+  "Tablo değerleri ortalamadır.",
+  "Gerçek bağ enerjisi moleküle göre değişir.",
+  "Bu yüzden küçük sapma olur."
+ ]
+];
+QUIZ.forEach((item, i) => { item.steps = QUIZ_STEPS[i]; });
+
+const OPEN = [
+ {
+  "q": "H₂ + Cl₂ → 2HCl tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: H–H + Cl–Cl = 436 + 242 = 678 kJ",
+   "Oluşan bağlar: 2 × H–Cl = 2 × 431 = 862 kJ",
+   "ΔH = 678 − 862 = −184 kJ"
+  ]
+ },
+ {
+  "q": "2H₂ + O₂ → 2H₂O(g) tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: 2 × H–H + O=O = 872 + 498 = 1370 kJ",
+   "Oluşan bağlar: 4 × O–H = 4 × 463 = 1852 kJ",
+   "ΔH = 1370 − 1852 = −482 kJ"
+  ]
+ },
+ {
+  "q": "CH₄ + 2O₂ → CO₂ + 2H₂O(g) tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: 4 × C–H + 2 × O=O = 1652 + 996 = 2648 kJ",
+   "Oluşan bağlar: 2 × C=O + 4 × O–H = 1598 + 1852 = 3450 kJ",
+   "ΔH = 2648 − 3450 = −802 kJ"
+  ]
+ },
+ {
+  "q": "N₂ + 3H₂ → 2NH₃ tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: N≡N + 3 × H–H = 941 + 1308 = 2249 kJ",
+   "Oluşan bağlar: 6 × N–H = 6 × 391 = 2346 kJ",
+   "ΔH = 2249 − 2346 = −97 kJ"
+  ]
+ },
+ {
+  "q": "H₂ + F₂ → 2HF tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: H–H + F–F = 436 + 159 = 595 kJ",
+   "Oluşan bağlar: 2 × H–F = 2 × 565 = 1130 kJ",
+   "ΔH = 595 − 1130 = −535 kJ"
+  ]
+ },
+ {
+  "q": "C₂H₄ + H₂ → C₂H₆ tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: C=C + 4 × C–H + H–H = 614 + 1652 + 436 = 2702 kJ",
+   "Oluşan bağlar: C–C + 6 × C–H = 347 + 2478 = 2825 kJ",
+   "ΔH = 2702 − 2825 = −123 kJ"
+  ]
+ },
+ {
+  "q": "C₂H₄ + Cl₂ → C₂H₄Cl₂ tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "4 C–H bağı iki tarafta da aynı kaldığı için sadeleşir.",
+   "Kırılan bağlar: C=C + Cl–Cl = 614 + 242 = 856 kJ",
+   "Oluşan bağlar: C–C + 2 × C–Cl = 347 + 678 = 1025 kJ",
+   "ΔH = 856 − 1025 = −169 kJ"
+  ]
+ },
+ {
+  "q": "N₂H₄ → N₂ + 2H₂ tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: N–N + 4 × N–H = 160 + 1564 = 1724 kJ",
+   "Oluşan bağlar: N≡N + 2 × H–H = 941 + 872 = 1813 kJ",
+   "ΔH = 1724 − 1813 = −89 kJ"
+  ]
+ },
+ {
+  "q": "2H₂O₂ → 2H₂O + O₂ tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: 4 × O–H + 2 × O–O = 1852 + 292 = 2144 kJ",
+   "Oluşan bağlar: 4 × O–H + O=O = 1852 + 498 = 2350 kJ",
+   "ΔH = 2144 − 2350 = −206 kJ"
+  ]
+ },
+ {
+  "q": "2CO + O₂ → 2CO₂ tepkimesinin ΔH değerini hesapla (CO’da C≡O var).",
+  "steps": [
+   "Kırılan bağlar: 2 × C≡O + O=O = 2144 + 498 = 2642 kJ",
+   "Oluşan bağlar: 4 × C=O = 4 × 799 = 3196 kJ",
+   "ΔH = 2642 − 3196 = −554 kJ"
+  ]
+ },
+ {
+  "q": "C₂H₄ + 3O₂ → 2CO₂ + 2H₂O(g) tepkimesinin ΔH değerini hesapla.",
+  "steps": [
+   "Kırılan bağlar: C=C + 4 × C–H + 3 × O=O = 614 + 1652 + 1494 = 3760 kJ",
+   "Oluşan bağlar: 4 × C=O + 4 × O–H = 3196 + 1852 = 5048 kJ",
+   "ΔH = 3760 − 5048 = −1288 kJ"
+  ]
+ },
+ {
+  "q": "H₂ + Cl₂ → 2HCl için ΔH = −184 kJ, H–H = 436 ve Cl–Cl = 242 ise H–Cl bağ enerjisini bul.",
+  "steps": [
+   "Kırılan: 436 + 242 = 678 kJ",
+   "−184 = 678 − 2x",
+   "2x = 862, x = 431 kJ/mol"
+  ]
+ },
+ {
+  "q": "N₂ + 3H₂ → 2NH₃ için ΔH = −97 kJ, N≡N = 941 ve H–H = 436 ise N–H bağ enerjisini bul.",
+  "steps": [
+   "Kırılan: 941 + 3 × 436 = 2249 kJ",
+   "−97 = 2249 − 6x",
+   "6x = 2346, x = 391 kJ/mol"
+  ]
+ },
+ {
+  "q": "0,5 mol H₂ yeterli Cl₂ ile tepkimeye girerse kaç kJ ısı açığa çıkar?",
+  "steps": [
+   "1 mol H₂ için ΔH = −184 kJ",
+   "0,5 × 184 = 92 kJ ısı açığa çıkar."
+  ]
+ },
+ {
+  "q": "4 mol HCl, H₂ ve Cl₂’den oluşurken ΔH kaç kJ olur?",
+  "steps": [
+   "2 mol HCl için ΔH = −184 kJ",
+   "4 mol için 2 katı: −368 kJ"
+  ]
+ },
+ {
+  "q": "Bağ enerjisini kendi cümlelerinle tanımla.",
+  "steps": [
+   "Gaz hâlindeki moleküllerde",
+   "1 mol bağı koparmak için",
+   "gereken enerjidir (kJ/mol)."
+  ]
+ },
+ {
+  "q": "Bağ enerjisi tablolarında neden ortalama değerler kullanılır?",
+  "steps": [
+   "Aynı bağ farklı moleküllerde bulunabilir.",
+   "Çevresindeki atomlar enerjisini biraz değiştirir.",
+   "Bu yüzden ortalaması alınır."
+  ]
+ },
+ {
+  "q": "Ekzotermik ve endotermik tepkimeyi bağ enerjileriyle karşılaştır.",
+  "steps": [
+   "Ekzotermik: oluşan > kırılan, ΔH < 0",
+   "Endotermik: kırılan > oluşan, ΔH > 0"
+  ]
+ },
+ {
+  "q": "Üçlü bağ neden aynı atomlar arasındaki tekli bağdan daha güçlüdür?",
+  "steps": [
+   "Üçlü bağda 3 elektron çifti ortaklaşılır.",
+   "Çekirdekler daha sıkı tutulur ve bağ kısalır.",
+   "Koparmak daha çok enerji ister."
+  ]
+ },
+ {
+  "q": "ΔH’nin işareti bize ne anlatır?",
+  "steps": [
+   "Eksi: ısı açığa çıkar.",
+   "Artı: ısı alınır."
+  ]
+ },
+ {
+  "q": "Bağ enerjileriyle ΔH hesaplamanın adımlarını yaz.",
+  "steps": [
+   "Tepkimeyi denkleştir.",
+   "Kırılan bağları topla.",
+   "Oluşan bağları topla.",
+   "ΔH = kırılan − oluşan"
+  ]
+ },
+ {
+  "q": "CH₄’ün yanmasında hesapla −802 kJ bulunurken deneyde yaklaşık −890 kJ ölçülmesinin nedeni nedir?",
+  "steps": [
+   "Hesap suyu gaz kabul eder.",
+   "Deneysel değerde su sıvıdır.",
+   "2 mol su yoğuşurken yaklaşık 88 kJ daha ısı verir.",
+   "Ortalama bağ enerjileri de küçük sapma yaratır."
+  ]
+ },
+ {
+  "q": "CO₂’deki C=O ile aldehitlerdeki C=O enerjisi neden farklıdır?",
+  "steps": [
+   "Bağın enerjisi molekülün yapısına bağlıdır.",
+   "CO₂’deki C=O daha güçlüdür: 799 kJ/mol",
+   "Aldehit ve ketonda yaklaşık 745 kJ/mol"
+  ]
+ },
+ {
+  "q": "H–F, H–Cl, H–Br ve H–I bağlarını güçlüden zayıfa sırala ve nedenini yaz.",
+  "steps": [
+   "H–F > H–Cl > H–Br > H–I",
+   "Halojen büyüdükçe bağ uzar.",
+   "Uzun bağ daha kolay kopar."
+  ]
+ },
+ {
+  "q": "N₂ gazı neden oda koşullarında pek tepkimeye girmez?",
+  "steps": [
+   "Yapısında N≡N üçlü bağı vardır.",
+   "941 kJ/mol ile çok güçlüdür.",
+   "Kırmak için çok enerji gerekir."
+  ]
+ }
 ];
 
 const byId = Object.fromEntries(BONDS.map((b) => [b.id, b]));
@@ -319,7 +675,7 @@ function renderQuiz() {
           <label><input type="radio" name="q${i}" value="${j}"> ${opt}</label>
         `).join("")}
       </div>
-      <p class="feedback" hidden></p>
+      <div class="feedback" hidden></div>
     </fieldset>
   `).join("") + `<div class="check"><button type="submit">Kontrol et</button></div>`;
 }
@@ -362,7 +718,8 @@ document.getElementById("quiz").addEventListener("submit", (e) => {
     box.classList.toggle("correct", Boolean(ok));
     box.classList.toggle("wrong", !ok);
     feedback.hidden = false;
-    feedback.textContent = ok ? item.why : `Doğru cevap: ${item.options[item.answer]}. ${item.why}`;
+    const head = ok ? "Doğru!" : `Doğru cevap: ${item.options[item.answer]}.`;
+    feedback.innerHTML = `<b>${head}</b>${stepList(item.steps)}`;
     if (ok) correct += 1;
   });
   const score = document.getElementById("score");
@@ -375,7 +732,52 @@ document.getElementById("reset-quiz").addEventListener("click", () => {
   document.getElementById("score").hidden = true;
 });
 
+function stepList(steps) {
+  return `<ol>${steps.map((s) => `<li>${s}</li>`).join("")}</ol>`;
+}
+
+const BASIC_SYMBOLS = ["ΔH", "Σ", "=", "−", "+", "×", "→", "–", "≡", "<", ">", "kJ", "kJ/mol"];
+
+// Genel sembollere, sorudaki formül ve bağları ekler.
+function symbolsFor(text) {
+  const found = text.match(/[A-Z][a-z]?[–=≡][A-Z][a-z]?|[A-Z][A-Za-z]*[₂₃₄][A-Za-z₂₃₄]*/g) || [];
+  return [...new Set([...BASIC_SYMBOLS, ...found])];
+}
+
+function renderOpen() {
+  const picked = shuffle(OPEN).slice(0, QUIZ_SIZE);
+  document.getElementById("open").innerHTML = picked.map((item, i) => `
+    <div class="q">
+      <p>${i + 1}. ${item.q}</p>
+      <div class="symbols">
+        ${symbolsFor(item.q).map((s) => `<button type="button" data-symbol="${s}">${s}</button>`).join("")}
+      </div>
+      <textarea rows="4" aria-label="Cevabın" placeholder="Cevabını buraya yaz"></textarea>
+      <button type="button" class="text-btn" data-show>Çözümü göster</button>
+      <div class="feedback" hidden>${stepList(item.steps)}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("open").addEventListener("click", (e) => {
+  const box = e.target.closest(".q");
+  const symbol = e.target.closest("[data-symbol]");
+  if (symbol) {
+    const area = box.querySelector("textarea");
+    area.setRangeText(symbol.dataset.symbol, area.selectionStart, area.selectionEnd, "end");
+    area.focus();
+  }
+  if (e.target.closest("[data-show]")) {
+    const answer = box.querySelector(".feedback");
+    answer.hidden = !answer.hidden;
+    e.target.textContent = answer.hidden ? "Çözümü göster" : "Çözümü gizle";
+  }
+});
+
+document.getElementById("reset-open").addEventListener("click", renderOpen);
+
 renderTable();
 renderExamples();
+renderOpen();
 renderQuiz();
 loadPreset("hcl");
