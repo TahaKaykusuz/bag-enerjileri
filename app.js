@@ -221,9 +221,21 @@ function sum(side) {
   return state[side].reduce((total, row) => total + byId[row.id].energy * row.n, 0);
 }
 
-function explain(side) {
-  if (!state[side].length) return "0";
-  return state[side].map((row) => `${row.n}×${byId[row.id].energy}`).join(" + ");
+// Bir taraftaki bağları satır satır yazar: 4 × C–H = 4 × 413 = 1652 kJ
+function stepsHtml(side, title) {
+  const rows = state[side];
+  const lines = rows.map((row) => {
+    const bond = byId[row.id];
+    return `<li>${row.n} × ${bond.label} = ${row.n} × ${bond.energy} = ${row.n * bond.energy} kJ</li>`;
+  }).join("") || "<li>Bağ eklenmedi.</li>";
+  const short = rows.map((row) => `${row.n} × ${byId[row.id].label}`).join(" + ") || "—";
+  return `
+    <div class="step">
+      <p><b>${title}:</b> ${short}</p>
+      <ul>${lines}</ul>
+      <p>Toplam: <b>${sum(side)} kJ</b></p>
+    </div>
+  `;
 }
 
 function paintResult() {
@@ -235,7 +247,9 @@ function paintResult() {
   const kind = delta < 0 ? "ekzotermik" : delta > 0 ? "endotermik" : "ısı alışverişi yok";
   const sign = delta > 0 ? "+" : "";
   document.getElementById("result").innerHTML = `
-    <p class="work">ΔH = (${explain("broken")}) − (${explain("formed")})</p>
+    ${stepsHtml("broken", "1. Kırılan bağlar")}
+    ${stepsHtml("formed", "2. Oluşan bağlar")}
+    <p class="work">3. ΔH = kırılan − oluşan = ${broken} − ${formed}</p>
     <p><strong>${sign}${delta} kJ</strong></p>
     <p>${kind}</p>
   `;

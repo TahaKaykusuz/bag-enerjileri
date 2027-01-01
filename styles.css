@@ -180,6 +180,8 @@ td:nth-child(2) { font-variant-numeric: tabular-nums; font-weight: 700; }
 }
 .result strong { font-family: var(--serif); font-size: 1.8rem; font-weight: 700; }
 .result p { margin: 0.25rem 0; }
+.step { margin-bottom: 0.9rem; font-variant-numeric: tabular-nums; }
+.step ul { margin: 0.25rem 0; padding-left: 1.2rem; }
 .work { font-variant-numeric: tabular-nums; color: #d7ece7; }
 
 .examples { display: grid; gap: 0.8rem; }
